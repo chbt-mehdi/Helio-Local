@@ -1,0 +1,13 @@
+using System.Text.Json;
+var now=new DateTimeOffset(2026,12,30,20,45,0,TimeSpan.Zero);
+long t=now.ToUnixTimeMilliseconds(),min=60000;
+var empty=GlassFace.Draw(new(),default,now.LocalDateTime);
+if(empty.Any(m=>m.text.Contains("bpm")&&m.text!="bpm")||!empty.Any(m=>m.text=="En attente de réception"))throw new Exception();
+List<PointData> data=new(){new("VFC",t,52),new("O2",t,98),new("ACTIVE",t,384),new("STEPS",t,7382),new("NUIT",t-19*60*min,t-11*60*min),new("LIGHT",t-19*60*min,t-12*60*min-18*min),new("DEEP",t-12*60*min-18*min,t-12*60*min)};
+var rnd=new Random(9);
+for(int i=180;i>=0;i-=2)data.Add(new("HR",t-i*min,(int)(72+6*Math.Sin(i*.14)+rnd.Next(-6,6)+34*Math.Exp(-Math.Pow((i-85)/13d,2)))));
+var marks=GlassFace.Draw(data,now,now.LocalDateTime);
+foreach(string v in new[]{"7 h 00","384 kcal","98 %","VFC   52 ms"})if(!marks.Any(m=>m.text==v))throw new Exception(v);
+if(GlassFace.Draw(data,now,now.LocalDateTime.AddDays(1)).Any(m=>m.text=="98 %"))throw new Exception();
+File.WriteAllText("/tmp/marks.json",JsonSerializer.Serialize(marks));
+Console.WriteLine("Empty, totals, stages, rollover OK");

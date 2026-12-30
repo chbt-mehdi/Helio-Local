@@ -1,0 +1,558 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helio Local</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--green:#c5f58b;--blue:#88a9ff;--mint:#4ed9c1;--red:#ff788b;--muted:#a4aab8;--edge:#ffffff12;--card:#191c23}
+body{margin:0;min-height:100vh;color:#f4f6fa;font:14px "Segoe UI Variable Text","Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse 50% 470px at 0 0,#17211c88,transparent),radial-gradient(ellipse 50% 520px at 95% 0,#1b213888,transparent),#0c0e12;font-variant-numeric:tabular-nums}
+button,input,textarea,select{font:inherit;color:inherit}button,select,input{cursor:pointer}button{border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 15px;border-radius:30px;white-space:nowrap;color:#bbc1cb;font-weight:550;transition:.16s}button:hover{color:white;background:#ffffff10}button:disabled{opacity:.45;cursor:default}button:focus-visible{outline:2px solid var(--green)}svg{display:block;overflow:visible;flex-shrink:0}.row,header,.section,.tags,nav{display:flex;align-items:center;gap:12px}.spread,header,.section{justify-content:space-between}.wrap{flex-wrap:wrap}.end{margin-left:auto}.logo{font-size:22px;font-weight:700;letter-spacing:-1px;gap:10px}.local{font-size:10px;letter-spacing:1.6px;border-radius:5px;background:#c5f58b10;color:var(--green);padding:4px 6px;font-weight:650}
+header{padding:21px 0;border-bottom:1px solid var(--edge);margin-bottom:29px}#shell{margin:auto;max-width:1720px;padding:0 clamp(20px,3.4vw,62px) 35px}nav,.seg,.pill,.date{display:flex;align-items:center;border:1px solid var(--edge);background:#191d24b8;border-radius:40px;gap:3px;padding:4px}nav button,.seg button{font-size:13px;padding:9px 16px}button.on{color:var(--green);background:linear-gradient(#343c3c,#272e2e);box-shadow:inset 0 1px #ffffff12,0 2px 6px #0003}.primary{background:var(--green);color:#14210d;font-weight:650}.primary:hover{color:#0d1c07;background:#dbffac}.pill{padding:10px 15px;color:#dfe5ec;font-size:13px;gap:9px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 12px color-mix(in srgb,var(--c) 55%,transparent);flex-shrink:0}.circle{background:#ffffff08;padding:10px;border:1px solid var(--edge)}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,2.5vw,41px);font-weight:680;letter-spacing:-1.45px;line-height:1.18}h2{font-size:19px;letter-spacing:-.55px;font-weight:640}h3{font-size:15px;font-weight:600}small,.sub,p{font-size:13px;color:var(--muted);line-height:1.55}.sub{margin-top:5px;font-size:14px}.date{gap:2px}.date button{padding:8px 11px}.date input{background:transparent;border:0;padding:6px;font-weight:600;color:#e3e7ee}.section{margin:25px 0 14px}.grid{display:grid;gap:17px;margin:17px 0}.four{grid-template-columns:repeat(4,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1.68fr) minmax(0,1fr)}.half{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{border-radius:23px;background:linear-gradient(125deg,#1c2028,#15181e);padding:23px;border:1px solid var(--edge);box-shadow:0 6px 20px #0002;min-width:0;overflow:hidden}
+.metric{padding:20px 21px 17px;background:radial-gradient(ellipse 110% 135% at 100% -12%,color-mix(in srgb,var(--c) 16%,transparent),transparent 75%),linear-gradient(130deg,#1d2027,#15181e);cursor:pointer;transition:.2s}.metric:hover,.link:hover{border-color:#ffffff33;transform:translateY(-2px)}.metric .row{gap:9px}.metric .name{font-size:14px;color:#d1d6de;font-weight:550}.icon{display:inline-flex;align-items:center;justify-content:center;width:35px;height:35px;border-radius:12px;color:var(--c);background:color-mix(in srgb,var(--c) 11%,transparent);border:1px solid color-mix(in srgb,var(--c) 16%,transparent)}.big{font-size:clamp(29px,2.6vw,43px);letter-spacing:-1.45px;font-weight:660;line-height:1.15;margin:12px 0 4px}.unit{font-size:15px;letter-spacing:0;color:#bfc6d0;font-weight:450;margin-left:4px}.spark{height:55px;margin:12px 1px}.foot{color:var(--muted);font-size:12px}.badge{font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 9%,transparent);border-radius:30px;padding:5px 9px;font-size:12px}.band{position:relative;display:flex;align-items:center;gap:22px;padding:19px 24px;background:linear-gradient(104deg,#1e292b,#161e23 65%,#1d3033);border-color:#80ffe417}.band h2{margin:4px 0 2px}.days{display:flex;align-items:center;gap:9px;margin-left:auto}.day{display:grid;gap:5px;border-radius:13px;min-width:42px;padding:8px 10px;font-size:11px}.day b{font-size:15px}.day.sel{background:var(--green);color:#1d2c12}.day i{justify-self:center;width:5px;height:5px}.cap{font-size:11px;text-transform:uppercase;letter-spacing:1.35px;font-weight:650;color:var(--mint)}.chart{position:relative;margin:14px 0 0;cursor:crosshair}.axis{display:flex;justify-content:space-between;font-size:12px;color:#9ca5b3;margin-top:8px}.chart .marker{display:none;position:absolute;top:0;bottom:0;width:1px;background:#edf4ff80;pointer-events:none}.stat{font-size:21px;font-weight:620;letter-spacing:-.6px}.split{border-top:1px solid var(--edge);margin-top:16px;padding-top:14px}.item{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:8px 0}.item span{color:#bec6d0}.item b{font-weight:590}.item .dot{margin-right:8px}.ring{width:42%;max-width:168px;margin:auto;position:relative}.inside{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.legend{display:flex;gap:16px;flex-wrap:wrap;color:#c6cbd5;font-size:13px;margin:18px 0}.legend i{margin-right:6px}.segments{height:10px;display:flex;gap:3px;border-radius:8px;overflow:hidden;margin:14px 0;background:#ffffff07}.segments i{border-radius:4px}.track{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:8px;margin:8px 0}.lane{height:24px;position:relative;background:linear-gradient(to right,#ffffff0c 1px,transparent 1px) 0 0/16.666% 100%;border-bottom:1px dashed #ffffff14}.lane i{height:16px;border-radius:5px;position:absolute;top:3px;min-width:2px}.mini{height:76px}.muted{color:var(--muted)}.blank{min-height:75px;display:grid;place-items:center;color:var(--muted);font-size:13px;line-height:1.6;text-align:center}.spark .blank{min-height:55px}.bars{display:flex;gap:8px;align-items:flex-end;height:143px;margin-top:10px}.bars div{flex:1;text-align:center;min-width:0;color:var(--muted);font-size:11px}.bars i{display:block;margin:6px auto;background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 32%,#20242c));width:70%;border-radius:6px 6px 3px 3px}.bars b{color:#e1e6ed;font-size:12px;font-weight:550}.bars i:hover{filter:brightness(1.3)}.note{color:var(--muted);font-size:12px;margin-top:20px;line-height:1.6}.field,select,textarea{width:100%;border:1px solid #ffffff1c;background:#101319;border-radius:12px;padding:13px;margin:10px 0;color:#e5ebf3;line-height:1.6}textarea{resize:vertical;cursor:text}label.item{cursor:pointer;border-bottom:1px solid var(--edge);padding:14px 0}input[type=checkbox]{accent-color:var(--green);height:18px;width:18px}.red{color:var(--red)}#toast,#tip{position:fixed;z-index:9;background:#272f3b;border:1px solid #ffffff25;padding:12px 17px;box-shadow:0 7px 24px #0006;border-radius:14px;pointer-events:none;font-size:13px}#toast{bottom:22px;left:50%;transform:translateX(-50%)}#tip{background:#101319}footer{margin-top:28px;padding-top:17px;border-top:1px solid var(--edge);color:#929bad;font-size:12px}.seg{width:fit-content;flex-wrap:wrap}.seg button{font-size:12px;padding:7px 11px}a{color:var(--green)}.accent{color:var(--green)}
+@media(max-width:1140px){.panel{padding:17px}.grid{gap:12px}.logo .local{display:none}nav button{padding:9px 11px}.days{gap:3px}.metric .name{font-size:13px}.metric .icon{display:none}.band{gap:10px}.two{grid-template-columns:1.3fr 1fr}.day{min-width:35px;padding:7px}}
+@media(max-width:965px){header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:center}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.half{grid-template-columns:1fr}.band{flex-wrap:wrap}.days{margin-left:0}.row.wrap{gap:6px}.metric .icon{display:flex}.track{grid-template-columns:88px 1fr}}
+.date label{position:relative;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;padding:0 6px}
+.date label input{opacity:0;position:absolute;inset:0;width:100%;height:100%}
+.date input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}
+@media(max-width:1200px){nav button{padding:8px 11px}}
+@media(max-width:1060px){header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:center}}
+
+.cols{display:flex;height:189px;align-items:stretch;margin:15px 0 8px;background:repeating-linear-gradient(to top,#ffffff0f 0 1px,transparent 1px 25%)}
+.col{display:flex;align-items:end;gap:4%;padding:0;border-radius:5px;flex:1;min-width:0}
+.col i{width:41%;max-width:48px;border-radius:5px 5px 0 0}.col:hover{background:#ffffff0d}
+#nightplot{position:relative;cursor:crosshair}#guide{position:absolute;top:0;bottom:0;background:#fff9;width:1px;pointer-events:none;z-index:3}
+#tip{white-space:pre-line;line-height:1.75}#readout{margin:8px 0 14px;color:#b4d7d3;font-size:13px}
+#veil:not([hidden]){display:grid;place-items:center;position:fixed;inset:0;background:#101419;text-align:center;z-index:999}
+#veil button{margin-top:20px}#veil svg{margin:0 auto 16px;color:var(--green)}
+.fresh{font-size:12px;color:var(--muted);margin-top:10px}.fresh b{font-weight:550;color:#e1e7f1}
+.mini #shell{max-width:560px;padding:12px}.mini header{flex-wrap:nowrap;margin-bottom:10px;padding:0 0 10px}
+.mini nav,.mini footer,.mini .local,.mini #gear,.mini #refresh,.mini #live{display:none}.mini .logo{font-size:17px}.mini .logo svg{width:26px}.mini .row{gap:6px}.mini .panel{border-radius:15px}.mini #toast{width:90%}.mini .big{margin-top:5px}
+@media(min-width:1061px) and (max-width:1310px){header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:center}}
+@media(max-width:900px){.local{display:none}.logo{gap:5px}.row{gap:7px}.col i{border-radius:2px 2px 0 0}}
+.hcards{grid-template-columns:repeat(4,1fr)}
+.hcards button{display:block;text-align:left;font-weight:600;font-size:14px;white-space:normal}
+.hcards button:is(:hover,[aria-pressed=true]){border-color:var(--hc);background:linear-gradient(120deg,color-mix(in srgb,var(--hc) 14%,#191c23),#171b22)}
+.hdetail{display:grid;grid-template-columns:1fr 1.85fr;gap:6%;align-items:center}
+.hplot{height:200px;position:relative;margin:18px 6px 8px 79px;background:repeating-linear-gradient(#ffffff13 0 1px,transparent 1px 25%);border-bottom:1px solid var(--edge)}
+.hplot span{position:absolute;right:102%;white-space:nowrap;color:var(--muted);font-size:12px}
+.hplot button{position:absolute;width:12px;height:12px;min-width:0;padding:0;border-radius:100%;transform:translate(-50%,50%);box-shadow:0 0 0 4px #ffffff0a;border:1px solid #151922}
+.hplot button:hover{scale:1.22;outline:2px solid white;z-index:3}
+.hline{display:grid;width:100%;grid-template-columns:repeat(5,1fr);text-align:right;padding:12px 6px;border-bottom:1px solid var(--edge);border-radius:0}
+.hline>*:first-child{text-align:left}
+@media(max-width:1150px){.hcards{grid-template-columns:repeat(2,1fr)}.hdetail{grid-template-columns:1fr 1.45fr;gap:3%}}
+@media(max-width:900px){.hdetail{display:block}}
+@media(min-width:1061px) and (max-width:1440px){nav button{padding:9px 9px}}
+.durations{white-space:nowrap}.durations button{padding:7px 10px}.mini .durations button{padding:6px 8px}#livePlot{position:relative;cursor:crosshair}
+#liveMarker{position:absolute;top:0;bottom:0;pointer-events:none;border-left:1px dashed #ffd4dd97;z-index:2}
+#liveDot{position:absolute;left:-1px;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid white;background:#ff788b;box-shadow:0 0 0 5px #ff788b33}
+#liveReadout{position:absolute;background:#10141df7;border:1px solid #ffffff35;border-radius:11px;padding:8px 12px;box-shadow:0 3px 14px #0004;white-space:nowrap;color:#e4e9f4;font-size:13px}
+#liveBpm{color:#ff93a4;margin-left:12px}
+.pulseAxis{flex-wrap:wrap;gap:5px 12px}
+.pulseStats{display:flex;gap:10px;flex-wrap:wrap}
+.pulseStats b{color:#edeff6;font-weight:600}
+.pulseStats .avg{color:#ff96a6}
+.mini .pulseAxis{font-size:11px}
+</style></head>
+<body><div id="shell"><header><div class="logo row"><svg width="37" height="37" viewBox="0 0 40 40" fill="none" stroke="#c5f58b" stroke-width="4.6" stroke-linecap="round"><path d="M6 26A15 15 0 0 1 30 9M34 14A15 15 0 0 1 10 31"/><path d="M6 21h8l5-9 3 16 4-9h8" stroke-width="3"/></svg>Helio <span class="local">LOCAL</span></div><nav id="nav"></nav><div class="row"><button class="pill" id="live" onclick="go('Réglages')"></button><button id="refresh" class="circle" title="Actualiser depuis le téléphone" onclick="send('refresh')"></button><button class="circle" id="float" title="Mini-fenêtre" onclick="miniToggle()"></button><button class="circle" id="mask" title="Masquer les mesures · Ctrl + Maj + H" onclick="hidePanel()"></button><button class="circle" id="gear" title="Réglages" onclick="go('Réglages')"></button></div></header><main id="app"></main><footer class="row spread"><span id="count"></span><span>Helio Local &nbsp; / &nbsp; 1.0 &nbsp; · &nbsp; Windows</span></footer></div><div id="toast" hidden></div><div id="tip" hidden></div>
+<aside id="veil" hidden><div><div id="eye"></div><h2>Affichage masqué</h2><button class="primary" id="reveal" onclick="hidePanel()">Afficher mes mesures</button></div></aside>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),G='#c5f58b',R='#ff788b',B='#88a9ff',M='#4ed9c1',O='#ffaf63',V='#ae98ff',C='#64caff'
+const icons={float:'M3 4H21V20H3ZM12 11H18V17H12Z',mask:'M2 2L22 22M4 7Q2 9 1 12Q7 21 16 18M8 5Q17 2 23 12L20 16M9 10Q7 16 14 15',heart:'M20 5Q16 1 12 6Q8 1 4 5Q0 10 6 16L12 21L18 16Q24 10 20 5Z',wave:'M1 12H6L9 4L13 20L16 9L18 12H23',moon:'M21 14A9 9 0 1 1 10 3A8 8 0 0 0 21 14Z',steps:'M5 14Q1 5 7 3Q12 3 10 13ZM6 17L10 16L10 19Q7 22 6 17ZM14 11Q12 3 18 5Q22 7 19 15L14 14ZM14 17L18 18Q17 23 14 20Z',arrow:'M9 6L15 12L9 18',back:'M15 6L9 12L15 18',gear:'M9 3L10 1H14L15 4L19 5L21 9L19 12L21 15L19 19L15 20L14 23H10L9 20L5 19L3 15L5 12L3 9L5 5L9 4ZM16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12',refresh:'M20 10A8 8 0 1 0 19 16M20 4V10H14',trend:'M3 18L9 12L13 15L21 6M14 6H21V13',ai:'M12 2Q12 12 2 12Q12 12 12 22Q12 12 22 12Q12 12 12 2ZM20 2V7M17.5 4.5H22.5',flame:'M11 2Q19 7 16 12L19 9Q25 20 13 22Q0 22 6 9L9 12Q13 8 11 2Z',bars:'M4 20V12M10 20V4M16 20V8M22 20V15'}
+const icon=(name,size=18)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[name]}"/></svg>`
+$('float').innerHTML=icon('float');$('mask').innerHTML=icon('mask');$('eye').innerHTML=icon('mask',36);$('refresh').innerHTML=icon('refresh');$('gear').innerHTML=icon('gear')
+const I=(n,c)=>`<span class="icon" style="--c:${c}">${icon(n)}</span>`, dot=c=>`<i class="dot" style="--c:${c}"></i>`
+let tab='Aperçu',focus='HR',date=new Date(),sync=0,rows=[],net={},days={},uid=0,toastId,preview=false
+const fmt=(v,d=0)=>v==null?'—':v.toLocaleString('fr-FR',{maximumFractionDigits:d}),val=(v,u='',d=0)=>fmt(v,d)+(v==null?'':'<span class="unit">'+u+'</span>'),hours=ms=>ms==null?'—':Math.floor(Math.round(ms/60000)/60)+' h '+String(Math.round(ms/60000)%60).padStart(2,'0')
+const clock=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),short=t=>new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}),dayName=t=>t.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})
+const idate=t=>{let d=new Date(t);return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function shift(d,n){let a=new Date(d);a.setDate(a.getDate()+n);return a}
+const stage={WAKE:['Éveil',O],REM:['Paradoxal',M],LIGHT:['Léger',B],DEEP:['Profond','#6d62db'],ASLEEP:['Non classé',V],UNKNOWN:['Inconnu','#949aaa']}
+const names={HR:['Fréquence cardiaque','bpm',R],RHR:['FC au repos','bpm',R],VFC:['VFC · RMSSD','ms',B],O2:['SpO₂','%',C],BR:['Respiration','/min',M],VO2:['VO₂ max','ml/kg/min',V]}
+const mean=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null
+function index(){
+ cache={}
+ days={}
+ for(const [k,t,v] of rows){
+  let d=idate(k==='NUIT'?v:t);((days[d]??={})[k]??=[]).push([t,v])
+ }
+}
+function between(from,to){
+ let l=0,r=rows.length
+ while(l<r){let mid=(l+r)>>1;if(rows[mid][1]<from)l=mid+1;else r=mid}
+ let end=l;while(end<rows.length&&rows[end][1]<to)end++
+ return rows.slice(l,end)
+}
+function stats(d){
+ const map=days[idate(d)]||{},get=k=>map[k]||[],sum=k=>get(k).length?get(k).reduce((s,a)=>s+a[1],0):null,avg=k=>mean(get(k).map(a=>a[1])),last=k=>get(k).at(-1)?.[1]??null
+ const nights=get('NUIT').slice().sort((a,b)=>b[1]-b[0]-a[1]+a[0]),night=nights[0],tracks=night?between(night[0],night[1]):[],phases=tracks.filter(([k,t,v])=>stage[k]&&v<=night[1])
+ const duration=k=>phases.filter(a=>a[0]===k).reduce((s,a)=>s+a[2]-a[1],0)
+ const sleep=duration('DEEP')+duration('LIGHT')+duration('REM')+duration('ASLEEP')||null
+ return {d,get,sum,avg,last,night,nights,tracks,phases,duration,sleep,session:night?night[1]-night[0]:null,steps:sum('STEPS'),dist:sum('DIST'),cal:sum('ACTIVE'),total:sum('TOTAL'),ex:get('EX').reduce((s,[t,v])=>s+v-t,0),present:Object.keys(map).length>0}
+}
+function toast(t){$('toast').hidden=false;$('toast').textContent=t;clearTimeout(toastId);toastId=setTimeout(()=>$('toast').hidden=true,5500)}
+const host=window.chrome?.webview
+function send(cmd){if(preview){toast('Aperçu de démonstration • commande disponible sur Windows');return}host?.postMessage(cmd)}
+function go(t,k){$('tip').hidden=true;if(k)focus=k;tab=t;render();window.scrollTo(0,0)}
+function setDay(d){if(isNaN(+d)||idate(d)>idate(new Date()))return;date=d;render()}
+function netUI(){
+ $('live').innerHTML=dot(net.desk?M:net.active?G:'#8a8e97')+(preview?'Démo':net.desk?'Mode bureau':net.active?(sync?'Reçu à '+clock(sync):'Réception active'):'Hors ligne')
+}
+let radio={mode:'idle',note:'Diffusion du pouls',samples:[],choices:[],device:''}
+function durationButtons(){
+ const n=radio.minutes||5
+ return `<div class="seg durations" role="group" aria-label="Durée de la courbe Bluetooth">${[1,5,15,30].map(m=>`<button class="${n===m?'on':''}" aria-pressed="${n===m}" onclick="send('minutes:${m}')">${m} min</button>`).join('')}</div>`
+}
+const exactTime=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})
+let pulseCursor=null
+function leavePulse(){
+ pulseCursor=null
+ const h=$('liveMarker')
+ if(h)h.hidden=true
+}
+function readPulse(){
+ const plot=$('livePlot'),marker=$('liveMarker')
+ if(!plot||!marker||!pulseCursor||concealed||radio.mode!=='live'||!radio.samples.length){leavePulse();return}
+ const r=plot.getBoundingClientRect(),{x,y}=pulseCursor
+ if(!r.width||x<r.left||x>r.right||y<r.top||y>r.bottom){leavePulse();return}
+ const a=radio.samples,end=a.at(-1)[0],duration=(radio.minutes||5)*60000
+ const t=end+Math.min(0,((x-r.left)*520/r.width-514)/510)*duration
+ let l=0,h=a.length
+ while(l<h){const i=(l+h)>>1;if(a[i][0]<t)l=i+1;else h=i}
+ const pre=a[l-1],post=a[l],v=!pre?post:!post?pre:t-pre[0]<=post[0]-t?pre:post
+ const distance=Math.abs(t-v[0])
+ if((!pre||!post||post[0]-pre[0]>8000)&&distance>Math.min(1500,6*duration*520/(510*r.width))){marker.hidden=true;return}
+ const pos=(514-510*(end-v[0])/duration)*r.width/520
+ const py=(39-65*(v[1]-Number(plot.dataset.center))/Number(plot.dataset.span))*r.height/78
+ marker.hidden=false
+ marker.style.left=pos+'px'
+ $('liveDot').style.top=py+'px'
+ const box=$('liveReadout')
+ $('liveWhen').textContent=exactTime(v[0])
+ $('liveBpm').textContent=fmt(v[1])+' bpm'
+ const w=box.offsetWidth
+ box.style.left=Math.max(-pos,Math.min(r.width-pos-w,pos+w+14<r.width?12:-w-12))+'px'
+ box.style.top=(py>=r.height/2?1:r.height-box.offsetHeight-1)+'px'
+}
+document.addEventListener('pointermove',e=>{
+ if(e.target.closest?.('#livePlot')){
+   pulseCursor={x:e.clientX,y:e.clientY};readPulse()
+ }else if(pulseCursor)leavePulse()
+})
+document.addEventListener('pointerout',e=>{if(!e.relatedTarget&&pulseCursor&&e.target.isConnected)leavePulse()})
+window.addEventListener('blur',leavePulse)
+window.addEventListener('scroll',leavePulse,true)
+window.addEventListener('resize',leavePulse)
+
+function liveTrace(){
+ const n=radio.minutes||5
+ const values=radio.samples.map(p=>p[1]),last=radio.samples.at(-1)
+ if(!last)return ''
+ const low=Math.min(...values),high=Math.max(...values),span=Math.max(10,high-low)
+ const yy=v=>39-65*(v-(high+low)/2)/span
+ const path=radio.samples.map(([t,v],i)=>(!i||t-radio.samples[i-1][0]>8000?'M':'L')+(514-510*(last[0]-t)/(60000*n))+' '+yy(v)).join(' ')
+ if(pulseCursor)requestAnimationFrame(readPulse)
+ return `<div><div id="livePlot" data-center="${(high+low)/2}" data-span="${span}"><svg style="display:block;width:100%;height:72px;background:repeating-linear-gradient(#ffffff0c 0 1px,transparent 1px 33%)" viewBox="0 0 520 78" preserveAspectRatio="none"><path d="${path}" stroke="${R}" stroke-width="2" fill="none" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="514" cy="${yy(last[1])}" r="4" fill="${R}"/></svg><div id="liveMarker" hidden><i id="liveDot"></i><span id="liveReadout"><span id="liveWhen"></span><b id="liveBpm"></b></span></div></div><div class="axis pulseAxis"><span>${n===1?"Dernière minute":n+" dernières minutes"}</span><span class="pulseStats"><span>Min <b>${low}</b></span><span>Moy. <b class="avg">${fmt(mean(values),1)}</b></span><span>Max <b>${high}</b> bpm</span></span></div></div>`
+}
+function bleDraw(){
+ const node=$('pulseBox')
+ if(!node)return
+ const {mode,note,samples,device,choices}=radio
+ const live=mode==='live',listen=live||mode==='waiting',picker=['scan','pick'].includes(mode)
+ const seeking=mode==='standby'||mode==='retry'
+ const selected=$('bleChoice')?.value||''
+ const bpm=live?samples.at(-1)?.[1]:null
+ const key=JSON.stringify([mode,radio.minutes,radio.matched,radio.remembered,radio.paused,desktop.login])
+ if(live&&node.dataset.controls===key&&node.querySelector('.liveSeries')){
+    $('bleNote').textContent=note+(device?' · '+device:'')
+    node.querySelector('.liveValue').innerHTML=val(bpm,'bpm')
+    node.querySelector('.liveSeries').innerHTML=liveTrace()
+    return
+ }
+ node.dataset.controls=key
+ node.innerHTML=`<div class="panel" style="margin:18px 0;background:radial-gradient(ellipse at top left,#${live?'432932':'203634'},transparent 82%),#171b23">
+ <div class="row spread wrap"><div><div class="cap" style="color:${live?G:M}">${dot(live?G:M)} &nbsp; Bluetooth · Pouls en direct</div>
+ <div class="sub" id="bleNote"></div></div>
+ <div class="row wrap">${mode==='idle'||mode==='pick'||seeking?'<button class="primary" onclick="send(\'bleScan\')">'+(picker?'Relancer':'Chercher le bracelet')+'</button>':''}
+ ${mode!=='idle'?'<button class="pill" onclick="send(\'bleStop\')">'+(listen?'Déconnecter':seeking?'Pause':'Annuler')+'</button>':''}</div></div>
+ <div class="row wrap" style="margin-top:10px;gap:10px">
+ ${listen?durationButtons():''}
+ ${listen&&!radio.matched?`<button class="primary" onclick="send('bleRemember')">Activer la reconnexion automatique</button>`:''}
+ ${radio.remembered?`<small style="color:${radio.paused?O:G}">Reconnexion auto · ${radio.paused?'en pause':'activée'}</small>
+ ${radio.paused&&mode==='idle'?`<button class="pill" onclick="send('bleResume')">Reprendre</button>`:''}
+ <button class="pill" onclick="send('bleForget')">Oublier le bracelet</button>
+ ${!desktop.login?`<button class="pill" onclick="send('loginOn')">Lancer Helio avec Windows</button>`:'<small>Démarrage avec Windows activé</small>'}`:''}
+ </div>
+ ${picker?'<div class="row wrap" style="margin-top:10px"><select style="width:min(100%,400px);margin:0" aria-label="Appareils Bluetooth" id="bleChoice"></select><button class="primary" disabled id="bleGo">Connecter</button></div>':''}
+ ${listen?'<div class="row wrap" style="margin-top:12px"><div class="big liveValue" style="min-width:140px">'+val(bpm,'bpm')+'</div><div class="liveSeries" style="flex:1;min-width:180px">'+liveTrace()+'</div></div>':''}
+ ${!listen?'<div class="sub">Ferme le test du navigateur. Garde la diffusion activée dans Zepp et sélectionne ton bracelet.</div>':'<small>En mémoire uniquement · Historique Zepp séparé</small>'}</div>`
+ $('bleNote').textContent=note+(device?' · '+device:'')
+ if(radio.diagnostic&&!note.includes(radio.diagnostic)&&!listen){
+   const detail=document.createElement('p');detail.textContent='Dernier essai · '+radio.diagnostic
+   $('bleNote').after(detail)
+ }
+ if(picker){
+   const list=$('bleChoice'),btn=$('bleGo')
+   list.add(new Option(choices.length?'Choisir parmi '+choices.length+' appareils':'Recherche du bracelet…',''))
+   for(const c of [...choices].sort((a,b)=>Number(b.heart)-Number(a.heart)))list.add(new Option(c.label,String(c.id)))
+   list.value=selected
+   list.onchange=()=>{btn.disabled=!list.value};list.onblur=()=>{if(!list.value)setTimeout(bleDraw,100)}
+   list.onchange()
+   btn.onclick=()=>{if(list.value)send('blePick:'+list.value)}
+ }
+}
+function liveMini(){
+ const last=radio.samples.at(-1)
+ return `<div class="panel" style="padding:16px;background:linear-gradient(135deg,#39222f,#181f28)"><b>${dot(last?G:O)} &nbsp; Bluetooth · ${last?'En direct':'En attente'}</b><div style="margin-top:8px">${durationButtons()}</div><div class="big liveValue">${val(last?.[1],'bpm')}</div><div class="liveSeries" data-range="${radio.minutes||5}">${liveTrace()}</div><button class="pill" style="margin-top:8px" onclick="send('bleStop')">Déconnecter</button></div>`
+}
+
+function receive(m){
+ if(m.kind==='ble'){
+   if(m.mode!=='live')leavePulse()
+   radio=m
+   if(compact){
+     const mini=$('miniPulse'),series=mini?.querySelector('.liveSeries')
+     if(m.mode==='live'&&series&&Number(series.dataset.range)===(m.minutes||5)&&series.querySelector('#livePlot')&&m.samples.length){
+        mini.querySelector('.liveValue').innerHTML=val(m.samples.at(-1)[1],'bpm')
+        series.innerHTML=liveTrace()
+     }else if(mini&&['live','waiting'].includes(m.mode))mini.innerHTML=liveMini()
+     else render()
+   }
+   else if(!['scan','pick'].includes(m.mode)||document.activeElement!==$('bleChoice')||m.mode==='pick')bleDraw()
+   return
+ }
+ if(m.kind==='glass'){desktop=m;if(tab==='Réglages'&&!compact)render();else bleDraw();return}
+ if(m.kind==='mini'){compact=m.compact;document.body.classList.toggle('mini',compact);$('float').title=compact?'Retour au tableau de bord':'Mini-fenêtre';render();window.scrollTo(0,0);return}
+ if(m.kind==='note')toast(m.text)
+ if(m.kind==='net'){net=m;netUI();if(tab==='Réglages')render()}
+ if(m.kind==='data'){sync=m.sync;netUI();rows=m.rows.sort((a,b)=>a[1]-b[1]);index();if(compact||tab!=='Bilan IA'||!$('draft')||!rows.length)render();else toast('Nouvelles mesures reçues • régénère ton bilan si besoin.')}
+}
+
+let charts={}
+function chart(data,c,h=54,unit='',range=null,axis=false,gap=Infinity){
+ const a=data.filter(v=>v[1]!=null)
+ if(!a.length)return '<div class="blank">Données indisponibles</div>'
+ const id='g'+uid++,lo=Math.min(...a.map(r=>r[1])),hi=Math.max(...a.map(r=>r[1])),[left,right]=range||[a[0][0],a.at(-1)[0]],width=axis?930:h>60?800:310
+ let X=t=>5+(width-10)*(right===left?.5:(t-left)/(right-left)),Y=v=>6+(h-14)*(hi===lo?.5:1-(v-lo)/(hi-lo)),paths=[],dots='',line='',first,prev
+ function finish(){if(!line)return;paths.push(`<path fill="url(#${id})" d="${line} L${X(prev)} ${h} H${first}Z"/><path d="${line}" fill="none" stroke="${c}" stroke-width="${h>100?1.7:2.3}" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 3px ${c}4d)"/>`);line=''}
+ const reduced=a.length>width*2?a.filter((r,i)=>i%Math.ceil(a.length/(width*2))===0||i===a.length-1):a
+ for(const [t,v] of reduced){
+   if(prev!=null&&t-prev>gap)finish()
+   let x=X(t),y=Y(v)
+   if(!line){first=x;line='M'+x+' '+y;dots+=`<circle cx="${x}" cy="${y}" r="2.3" fill="${c}"/>`}
+   else line+=' L'+x+' '+y
+   prev=t
+ }
+ finish()
+ charts[id]={a,left,right,unit}
+ let grid=axis?[0,.5,1].map(f=>`<line x1="0" x2="100%" y1="${6+f*(h-14)}" y2="${6+f*(h-14)}" stroke="#ffffff18" stroke-dasharray="4 5"/>`).join(''):''
+ return `<div style="height:${h}px;position:relative;cursor:crosshair" onmousemove="hover(event,'${id}')" onmouseleave="leave(event)"><svg viewBox="0 0 ${width} ${h}" preserveAspectRatio="none" width="100%" height="100%"><defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${c}" stop-opacity=".26"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>${grid}${paths.join('')}${dots}<circle cx="${X(a.at(-1)[0])}" cy="${Y(a.at(-1)[1])}" r="3" fill="${c}"/></svg><i style="display:none;position:absolute;top:0;height:100%;width:1px;background:#ffffff80;pointer-events:none"></i></div>`
+}
+function hover(e,id){
+ let {a,left,right,unit}=charts[id],rect=e.currentTarget.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width,t=left+x*(right-left),v=a.reduce((b,r)=>Math.abs(t-r[0])<Math.abs(t-b[0])?r:b)
+ let el=e.currentTarget.lastElementChild;el.style.left=x*100+'%';el.style.display='block'
+ let tip=$('tip');tip.textContent=(right<10?short(shift(date,v[0]-6)):exactTime(v[0]))+'   ·   '+fmt(v[1],1)+' '+unit;tip.hidden=false;tip.style.left=Math.min(innerWidth-190,e.clientX+10)+'px';tip.style.top=Math.max(4,e.clientY-50)+'px'
+}
+function leave(e){$('tip').hidden=true;e.currentTarget.lastElementChild.style.display='none'}
+const item=(a,b,c)=>`<div class="item"><span>${c?dot(c):''}${a}</span><b>${b}</b></div>`
+const title=(i,c,label,link='')=>`<div class="row">${I(i,c)}<h2>${label}</h2>${link?`<button class="circle end" aria-label="${link}" onclick="go('${link}')">${icon('arrow',15)}</button>`:''}</div>`
+function metric(label,v,u,c,ico,arr,desc,target,k='',weekly=false){
+ return `<article class="panel metric" style="--c:${c}" tabindex="0" onkeydown="if(event.key==='Enter')this.click()" onclick="go('${target}','${k}')"><div class="row name">${I(ico,c)}${label}<span class="end">${icon('arrow',15)}</span></div><div class="big">${typeof v==='string'?v:val(v,u)}</div><div class="spark">${chart(arr,c,52,u,weekly?[0,6]:null,false,weekly?1:1800000)}</div><div class="row spread foot"><span>${desc}</span><span>${weekly?'7 jours':arr.length?clock(arr.at(-1)[0]):'—'}</span></div></article>`
+}
+function heart(s,k='HR',compact=false){
+ let a=s.get(k),[label,u,c]=names[k],vs=a.map(p=>p[1])
+ return `<article class="panel">${title(k==='HR'?'heart':'wave',c,label,compact?'Constantes':'')}
+ ${a.length?`<div class="row wrap"><div class="big">${val(s.last(k),u,1)}</div><span class="end muted">Min. ${fmt(Math.min(...vs),1)} &nbsp; · &nbsp; Moy. ${fmt(mean(vs),1)} &nbsp; · &nbsp; Max. ${fmt(Math.max(...vs),1)}</span></div>
+ <div class="chart">${chart(a,c,compact?130:235,u,null,true,1800000)}</div><div class="axis"><span>${clock(a[0][0])}</span><span>${fmt(a.length)} relevés</span><span>${clock(a.at(-1)[0])}</span></div>`:'<div class="blank">Aucun relevé reçu pour cette journée.</div>'}</article>`
+}
+function ring(s){
+ let colors=Object.values(stage),sum=s.session||0,off=0,rings=''
+ if(sum)for(let [k,t,v] of s.phases){
+   let len=(v-t)/sum*100
+   rings+=`<circle cx="70" cy="70" r="59" pathLength="100" transform="rotate(-90 70 70)" stroke="${stage[k][1]}" stroke-dasharray="${len} ${100-len}" stroke-dashoffset="-${(t-s.night[0])/sum*100}"/>`
+ }
+ return `<div class="ring"><svg viewBox="0 0 140 140" fill="none" stroke-width="13"><circle cx="70" cy="70" r="59" stroke="#292e3a"/>${rings}</svg><div class="inside"><b class="stat">${hours(s.sleep??s.session)}</b><small>${s.sleep?'Endormi':'Session'}</small></div></div>`
+}
+function nightSummary(s){return `<article class="panel" style="background:radial-gradient(ellipse at top right,#29283f,transparent 80%),#171a22">${title('moon',B,'Nuit principale','Sommeil')}${s.night?`<div class="row" style="margin:16px 0">${ring(s)}<div style="width:52%">${s.phases.length?['DEEP','LIGHT','REM','WAKE'].map(k=>item(stage[k][0],hours(s.duration(k)),stage[k][1])).join(''):'<p>Phases non reçues</p>'}</div></div><div class="row split spread"><small>Coucher &nbsp; <b>${clock(s.night[0])}</b></small><small>Réveil &nbsp; <b>${clock(s.night[1])}</b></small></div>`:'<div class="blank">Pas de session reçue pour cette date de réveil.</div>'}</article>`}
+function weekBar(week,s){
+ let valid=week.filter(d=>d.present).length,activities=week.flatMap(d=>d.get('EX')),last=week.filter(d=>d.steps!=null),avg=mean(last.map(d=>d.steps))
+ let msg=avg!=null?fmt(avg)+' pas par jour en moyenne':valid?valid+' jour'+(valid>1?'s':'')+' avec des données':'Importe ta première semaine'
+ return `<div class="panel band"><div><div class="cap">${short(week[0].d)} — ${short(s.d)} &nbsp; / &nbsp; Semaine</div><h2>${msg}</h2><p>${avg!=null?last.length+' j avec des pas · ':''}${activities.length} séances enregistrées · ${valid}/7 jours renseignés</p></div><div class="days">${week.map((d,i)=>`<button class="day ${i===6?'sel':''}" onclick="setDay(shift(date,${i-6}))">${'DLMMJVS'[d.d.getDay()]}<b>${d.d.getDate()}</b>${dot(d.present?(i==6?'#33571a':M):'#8884')}</button>`).join('')}</div></div>`
+}
+function overview(s,w){
+ const weekly=f=>w.map((v,i)=>[i,f(v)])
+ let pulse=s.get('HR'),rest=s.last('RHR')!=null,heartKey=rest?'RHR':'HR',vfc=s.last('VFC')!=null,o=vfc?'VFC':'O2',night=s.sleep!=null
+ return (idate(s.d)===idate(new Date())?'<div id="pulseBox"></div>':'')+freshness(s)+`<div class="grid four">
+ ${metric(rest?'FC au repos':'Fréquence cardiaque',s.last(heartKey),'bpm',R,'heart',rest?weekly(d=>d.last('RHR')):pulse,rest?'Dernier relevé':'Dernière mesure','Constantes',heartKey,rest)}
+ ${metric(vfc?'VFC · RMSSD':'Saturation SpO₂',s.last(o),names[o][1],B,'wave',s.get(o),'Dernière mesure','Constantes',o)}
+ ${metric(night?'Sommeil':'Session de nuit',hours(s.sleep??s.session),'h',M,'moon',weekly(d=>(night?d.sleep:d.session)==null?null:(night?d.sleep:d.session)/3600000),night?'Hors éveils':'Éveils compris','Sommeil','',true)}
+ ${metric('Pas',s.steps,'pas',G,'steps',weekly(d=>d.steps),s.dist==null?'Par jour':fmt(s.dist/1000,2)+' km','Activité','',true)}</div>
+ ${weekBar(w,s)}
+ <div class="grid two">${heart(s,'HR',true)}${nightSummary(s)}</div>
+ <div class="grid half"><div class="panel">${title('flame',O,'Dépense énergétique','Activité')}${calories(s)}</div>
+ <div class="panel">${title('wave',M,'Constantes','Constantes')}${['RHR','VFC','O2','BR'].map(k=>item(names[k][0],val(s.last(k),names[k][1],1),names[k][2])).join('')}</div></div>`
+}
+function calories(s){return `<div class="big">${val(s.total,'kcal')}</div>${s.total>0&&s.cal!=null&&s.cal<=s.total?`<div class="segments"><i style="width:${100*s.cal/s.total}%;background:${O}"></i><i style="flex:1;background:${B}"></i></div>`:''}${item('En activité',val(s.cal,'kcal'),O)}${item('Hors activité · différence calculée',val(s.cal!=null&&s.total!=null&&s.total>=s.cal?s.total-s.cal:null,'kcal'),B)}`}
+
+
+function sleep(s,w){
+ if(!s.night)return '<div class="section panel blank">Aucune nuit reçue pour cette date. Sélectionne le jour du réveil ou importe les 7 derniers jours sur le téléphone.</div>'
+ nightData=s;let [t,v]=s.night,ms=v-t,all=w.filter(x=>x.sleep!=null)
+ return `<div class="grid two"><div class="panel">${title('moon',B,'Sommeil identifié')}<div class="big">${hours(s.sleep)}</div><p>${clock(t)} &nbsp; → &nbsp; ${clock(v)} • Session de ${hours(ms)}, éveils inclus</p><div class="split row spread wrap"><div><small>Moyenne sur ${all.length} nuit(s)</small><div class="stat">${hours(mean(all.map(d=>d.sleep)))}</div></div><div><small>Épisodes d’éveil</small><div class="stat">${s.phases.length?s.phases.filter(p=>p[0]==='WAKE').length:'—'}</div></div><div><small>Autres sessions</small><div class="stat">${s.nights.length-1}</div></div></div></div>
+ <div class="panel row">${ring(s)}<div style="width:52%">${s.phases.length?Object.keys(stage).filter(k=>s.duration(k)).map(k=>item(stage[k][0],fmt(s.duration(k)/ms*100)+' %',stage[k][1])).join(''):'<p>Phases absentes</p>'}</div></div></div>
+ <div class="panel">${title('bars',B,'Phases et constantes nocturnes')}
+ <div class="legend">${Object.entries(stage).filter(([k])=>s.duration(k)).map(([k,[name,c]])=>`<span>${dot(c)}${name} &nbsp;<b>${hours(s.duration(k))}</b></span>`).join('')}</div>
+ <div id="readout">Survole une heure pour comparer les relevés les plus proches (± 5 min).</div>
+ <div id="nightplot" onmousemove="probe(event)" onmouseleave="unprobe()"><div id="guide" hidden></div>
+ ${s.phases.length?Object.entries(stage).filter(([k])=>s.duration(k)).map(([k,[name,c]])=>`<div class="track"><small>${name}</small><div class="lane">${s.phases.filter(p=>p[0]===k).map(([,a,b])=>`<i title="${clock(a)} – ${clock(b)} · ${hours(b-a)}" style="background:${c};left:${(a-t)/ms*100}%;width:${(b-a)/ms*100}%"></i>`).join('')}</div></div>`).join(''):'<p>Zepp a transmis les limites de la session sans phases.</p>'}
+ ${['HR','VFC','O2','BR'].map(k=>{
+ let a=s.tracks.filter(p=>p[0]==k).map(([,x,y])=>[x,y]),vs=a.map(r=>r[1])
+ return `<div class="track split"><div>${dot(names[k][2])} &nbsp;${k=='HR'?'FC':k=='BR'?'Resp.':k}<br><small>${vs.length?fmt(Math.min(...vs))+' – '+fmt(Math.max(...vs)):'—'}</small></div>${chart(a,names[k][2],65,names[k][1],[t,v],false,1800000)}</div>`}).join('')}
+ </div><div class="axis" style="margin-left:118px">${Array.from({length:7},(_,i)=>'<span>'+clock(t+ms*i/6)+'</span>').join('')}</div></div>
+ ${s.nights.length>1?'<div class="section"><h2>Autres sessions</h2></div>'+s.nights.slice(1).map(([a,b])=>item(clock(a)+' – '+clock(b),hours(b-a))).join(''):''}
+ <p class="note">La session la plus longue est rattachée au jour du réveil. Les phases inconnues et les éveils sont exclus du sommeil identifié. Les pourcentages se rapportent à la durée de session.</p>`
+}
+function bars(label,points,c,u=''){
+ const high=Math.max(1,...points.map(p=>p[1]||0))
+ return `<article class="panel"><h2>${label}</h2><div class="bars" style="--c:${c}">${points.map(([t,v])=>`<div title="${t} · ${fmt(v,1)} ${u}"><b>${points.length<=7?fmt(v,1):''}</b><i style="height:${v==null?0:Math.max(2,v/high*95)}px"></i>${t}</div>`).join('')}</div></article>`
+}
+function activity(s,w){
+ const a=Array.from({length:24},(_,i)=>{let v=s.get('STEPS').filter(([t])=>new Date(t).getHours()==i);return [String(i).padStart(2,'0'),v.length?v.reduce((sum,p)=>sum+p[1],0):null]})
+ return `<div class="grid half"><div class="panel">${title('steps',G,'Déplacements')}<div class="big">${val(s.steps,'pas')}</div>${item('Distance',val(s.dist==null?null:s.dist/1000,'km',2))}${item('Temps en séance',s.ex?hours(s.ex):'—')}${item('VO₂ max',val(s.last('VO2'),'ml/kg/min',1))}</div><div class="panel">${title('flame',O,'Calories totales')}${calories(s)}</div></div>
+ ${bars('Pas par heure',a,G,'pas')}<div class="section"><h2>Séances enregistrées</h2></div><article class="panel">${s.get('EX').map(([t,v])=>item(clock(t)+' – '+clock(v),hours(v-t),M)).join('')||'<p>Aucune séance reçue ce jour.</p>'}</article><p class="note">Les pas, distances et calories sont additionnés par heure de début des intervalles Zepp. Les enregistrements qui se chevauchent ou franchissent minuit peuvent créer des écarts.</p>`
+}
+const infos=[['Pas',G,d=>d.steps,'pas'],['Sommeil identifié',M,d=>d.sleep==null?null:d.sleep/3600000,'h'],['FC au repos',R,d=>d.last('RHR'),'bpm'],['VFC moyenne',B,d=>d.avg('VFC'),'ms'],['SpO₂ moyenne',C,d=>d.avg('O2'),'%'],['Calories actives',O,d=>d.cal,'kcal'],['Séances',V,d=>d.ex?d.ex/60000:null,'min'],['Respiration moyenne',M,d=>d.avg('BR'),'/min']]
+
+let compact=false,rangeDays=7,indicator=0,cache={},nightData,concealed=false
+function hidePanel(){
+ leavePulse()
+ concealed=!concealed;send(concealed?'mask':'reveal')
+ $('veil').hidden=!concealed
+ $('shell').inert=concealed
+ $('shell').style.visibility=concealed?'hidden':''
+ $('tip').hidden=true
+ if(concealed)$('reveal').focus()
+}
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey && e.shiftKey && e.code==='KeyH'){e.preventDefault();hidePanel();return}
+ if(concealed||compact||['INPUT','TEXTAREA','SELECT','BUTTON'].includes(e.target.tagName)||tab==='Réglages')return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight')setDay(shift(date,e.key==='ArrowLeft'?-1:1))
+})
+function miniToggle(){if(preview){receive({kind:'mini',compact:!compact});return}send('mini')}
+function age(t){
+ if(!t)return 'Aucune réception'
+ let m=Math.floor((Date.now()-t)/60000)
+ return m<0?short(t)+' à '+clock(t):m<1?'À l’instant':m<60?'Il y a '+m+' min':m<1440?'Il y a '+Math.floor(m/60)+' h':short(t)+' à '+clock(t)
+}
+function miniView(){
+ let s=stats(new Date()),a=s.get('HR'),t=a.at(-1)?.[0],recent=a.filter(x=>x[0]>=t-3*3600000)
+ const standard=`<div class="panel" style="padding:18px;background:radial-gradient(ellipse at top right,#41262e,#191c23 60%)"><div class="row spread"><b>${dot(R)} &nbsp;Fréquence cardiaque</b><small>${t?clock(t):'—'}</small></div><div class="big">${val(s.last('HR'),'bpm')}</div>${chart(recent,R,57,'bpm',null,false,1800000)}<div class="axis"><span>Dernier relevé</span><span>${t?age(t):'Aucun relevé ce jour'}</span></div></div>`
+ return `<div id="miniPulse">${['live','waiting'].includes(radio.mode)?liveMini():standard}</div>
+ <div style="padding:8px 5px">${item('Pas',fmt(s.steps),G)}${item('SpO₂',val(s.last('O2'),'%'),C)}${item(s.sleep?'Sommeil':'Session de nuit',hours(s.sleep??s.session),V)}</div>
+ <div class="row spread split" style="margin:0"><small>${dot(net.active?M:'#8e96a2')} &nbsp;${sync?'Reçu · '+age(sync).toLowerCase():'En attente'}</small><button class="circle" onclick="send('refresh')" title="Actualiser">${icon('refresh',16)}</button></div>`
+}
+function freshness(s){
+ const hr=s.get('HR').at(-1)?.[0],today=idate(s.d)===idate(new Date())
+ return `<div class="fresh">${hr?('Dernière FC &nbsp; <b>'+clock(hr)+'</b>'+(today?' &nbsp;·&nbsp; '+age(hr).toLowerCase():'')):'Aucune FC pour cette date'} &nbsp; / &nbsp; ${sync?'Réception &nbsp; <b>'+short(sync)+' à '+clock(sync)+'</b>':'En attente du téléphone'}</div>`
+}
+function probe(e){
+ let root=$('nightplot'),r=root.querySelector('.track > :last-child')?.getBoundingClientRect()
+ if(!r||!nightData)return
+ let x=(e.clientX-r.left)/r.width
+ if(x<0||x>1){unprobe();return}
+ const s=nightData,t=s.night[0]+x*s.session,ph=s.phases.find(a=>a[1]<=t&&a[2]>t)
+ const mark=$('guide')
+ mark.style.left=(e.clientX-root.getBoundingClientRect().left)+'px';mark.hidden=false
+ let results=[clock(t),ph?stage[ph[0]][0]:'Phase inconnue']
+ for(let k of ['HR','VFC','O2','BR']){
+  let p=s.tracks.filter(a=>a[0]===k&&Math.abs(a[1]-t)<=300000).sort((a,b)=>Math.abs(a[1]-t)-Math.abs(b[1]-t))[0]
+  results.push((k==='BR'?'Resp.':k==='HR'?'FC':k)+' '+(p?fmt(p[2],1)+' '+names[k][1]:'—'))
+ }
+ $('readout').textContent=results.join('   ·   ')
+ let tip=$('tip');tip.hidden=false;tip.textContent=results.join('\n');tip.style.left=Math.max(6,Math.min(innerWidth-200,e.clientX+16))+'px';tip.style.top=Math.max(6,Math.min(innerHeight-194,e.clientY-86))+'px'
+}
+function unprobe(){$('tip').hidden=true;$('guide').hidden=true;$('readout').textContent='Survole une heure pour comparer les relevés les plus proches (± 5 min).'}
+function daily(d){return cache[idate(d)]??=stats(d)}
+function compareInfo(i,now,prior){
+ const [name,c,f,u]=infos[i],collect=w=>w.map(f).filter(n=>n!=null),a=collect(now),b=collect(prior),avg=mean(a),old=mean(b)
+ const enough=Math.ceil(now.length/2),ok=a.length>=enough&&b.length>=enough
+ const delta=ok?avg-old:null
+ const shown=v=>v==null?'—':i===1?hours(v*3600000):fmt(v,i===0?0:1)+' '+u
+ const change=delta==null?'Données insuffisantes':Math.abs(delta)<(i===0?.5:i===1?1/120:.05)?'Stable':(delta>0?'+ ':'− ')+shown(Math.abs(delta))
+ return {name,c,f,u,a,b,avg,old,change,shown}
+}
+function trends(s){
+ let current=Array.from({length:rangeDays},(_,i)=>daily(shift(s.d,i-rangeDays+1))),previous=current.map(x=>daily(shift(x.d,-rangeDays)))
+ let {name,c,f,u,a,b,avg,old,change,shown}=compareInfo(indicator,current,previous)
+ let max=Math.max(...a,...b,1)
+ let periodLabel=l=>short(l[0].d)+' – '+short(l.at(-1).d)
+ const column=(r,clr)=>`<i style="background:${clr};height:${r==null?0:Math.max(2,r/max*165)}px" ></i>`
+ const groups=current.map((x,i)=>{
+    const y=previous[i],p=f(y),v=f(x)
+    return `<button class="col" onclick="openDay(${i-rangeDays+1})" title="${short(x.d)} · ${shown(v)}&#10;${short(y.d)} · ${shown(p)}">${column(p,'#555f71')}${column(v,c)}</button>`
+ }).join('')
+ return `<div class="section wrap"><div><h2>Comparaison des périodes</h2><p class="sub">${periodLabel(current)} &nbsp; / &nbsp; ${periodLabel(previous)}</p></div>
+ <div class="seg">${[7,30,90].map(n=>`<button onclick="rangeDays=${n};render()" class="${rangeDays===n?'on':''}">${n} jours</button>`).join('')}</div></div>
+ <div class="panel" style="background:radial-gradient(ellipse at 90% -50%,${c}28,transparent 75%),#171b22"><div class="row spread wrap"><div class="cap" style="color:${c}">${name} · moyenne des jours renseignés</div><select style="width:auto;margin:0" aria-label="Indicateur" onchange="indicator=+this.value;render()">${infos.map(([n],i)=>`<option value="${i}" ${indicator===i?'selected':''}>${n}</option>`).join('')}</select></div>
+ <div class="row spread"><div><div class="big">${shown(avg)}</div><p>${a.length} / ${rangeDays} jours</p></div><div><div class="stat">${shown(old)}</div><p>Précédents · ${b.length} / ${rangeDays} jours</p></div><div><div class="stat" style="color:${c}">${change}</div><p>Écart moyen</p></div></div>
+ <div class="cols" style="gap:${rangeDays===7?12:rangeDays===30?4:1}px">${groups}</div>
+ <div class="axis">${current.map((x,i)=>i===0||i===rangeDays-1||i%Math.ceil(rangeDays/7)===0&&i<rangeDays-2?'<span>'+short(x.d)+'</span>':'').join('')}</div>
+ <div class="legend">${dot('#687184')}Période précédente ${dot(c)}Période choisie <small class="end">Clique sur une colonne pour ouvrir la journée.</small></div></div>
+ <div class="section"><h2>Tous les indicateurs</h2></div><div class="grid four">${infos.map((_,i)=>{
+  let m=compareInfo(i,current,previous)
+  return `<article tabindex="0" role="button" onkeydown="if(event.key==='Enter')this.click()" class="panel metric" style="--c:${m.c};${indicator===i?'border-color:'+m.c+'aa':''}" onclick="indicator=${i};render();window.scrollTo(0,0)"><div class="name">${dot(m.c)} &nbsp;${m.name}</div><div class="stat" style="margin:10px 0">${m.shown(m.avg)}</div><small>${m.change} · ${m.a.length}/${rangeDays} j</small></article>`
+ }).join('')}</div>
+ <p class="note">Les dates sans mesure sont exclues. Un écart apparaît si la moitié au moins des jours de chaque période est renseignée. Les jours partiels, dont aujourd’hui, peuvent influencer la moyenne. Pour une comparaison de journées terminées, sélectionne hier comme date de fin.</p>`
+}
+function openDay(n){date=shift(date,n);go('Aperçu')}
+
+function constants(s){
+ return `<div class="section"><div class="seg">${Object.entries(names).map(([k,n])=>`<button class="${focus===k?'on':''}" onclick="go('Constantes','${k}')">${n[0]}</button>`).join('')}</div></div>${heart(s,focus)}
+ <div class="section"><h2>Dernières mesures</h2></div><div class="panel">${s.get(focus).slice(-6).reverse().map(([t,v])=>item(clock(t),val(v,names[focus][1],1),names[focus][2])).join('')||'<small>Aucun relevé reçu</small>'}</div>`
+}
+let period=7,selected=new Set(),question='Quelles tendances ressortent de ces mesures ? Indique les données manquantes et distingue observations et hypothèses.'
+function reportDays(){return Array.from({length:period},(_,i)=>stats(shift(date,i-period+1)))}
+function ai(){
+ let w=reportDays()
+ return `<div class="section"><div class="seg">${[1,7,14,30].map(n=>`<button class="${period===n?'on':''}" onclick="period=${n};render()">${n} j</button>`).join('')}</div><small>${short(w[0].d)} — ${short(date)}</small></div><div class="grid two" style="grid-template-columns:1fr 1.4fr"><article class="panel">${title('bars',M,'Données à inclure')}<p class="sub">Sélectionne les catégories de ton bilan.</p>
+ ${infos.map(([name,c,f,u],i)=>`<label class="item"><span>${dot(c)}${name}</span><small class="end">${w.filter(d=>f(d)!=null).length}/${period} j</small><input type="checkbox" ${selected.has(i)?'checked':''} onchange="this.checked?selected.add(${i}):selected.delete(${i});draft()"></label>`).join('')}
+ </article><article class="panel">${title('ai',G,'Préparer pour ChatGPT')}<p class="sub">Aucun envoi automatique. Les jours sont numérotés sans identifiant, date précise ni position.</p><textarea id="q" rows="3" aria-label="Question" oninput="question=this.value;draft()"></textarea><div class="cap">Aperçu du texte</div><textarea id="draft" rows="9" readonly></textarea><button class="primary" id="copy" onclick="send('copy:'+$('draft').value)">Copier le bilan</button><p class="note">Ce texte peut contenir des données de santé. La copie utilise le presse-papiers Windows. Si tu le colles dans ChatGPT et l’envoies, les informations sélectionnées seront transmises à OpenAI. Tu peux aussi le conserver uniquement sur ton PC.</p></article></div>`
+}
+function draft(){
+ let a=[],w=reportDays(),has=false
+ selected.forEach(i=>{let [name,c,f,u]=infos[i],v=w.map(f);if(v.some(x=>x!=null))has=true;a.push(name+' ('+u+') : '+v.map(x=>fmt(x,1)).join(' | '))})
+ $('draft').value=has?question+'\n\n'+period+' jour(s), du plus ancien au plus récent. — = absent. Les journées peuvent être incomplètes.\n'+a.join('\n'):'Sélectionne au moins une catégorie renseignée.'
+ $('copy').disabled=!has
+}
+let desktop={layout:{Enabled:false,Target:'',X:100,Y:50,Scale:100,Shade:72},screens:[],active:false,login:false}
+function deskSet(changes){
+ const layout={...desktop.layout,...changes}
+ desktop.layout=layout
+ if(preview){receive({...desktop,kind:'glass',active:layout.Enabled});return}
+ send('glass:'+JSON.stringify(layout))
+}
+function desktopSettings(){
+ const l=desktop.layout
+ const slider=(k,name,min,max)=>`<label style="display:grid;gap:6px;min-width:130px;flex:1"><span>${name} · <output>${l[k]}</output> %</span><input type="range" aria-label="${name}" style="width:100%;accent-color:#c5f58b;padding:0" min="${min}" max="${max}" value="${l[k]}" oninput="this.previousElementSibling.querySelector('output').value=this.value" onchange="deskSet({${k}:+this.value})"></label>`
+ return `<article class="panel" style="margin-top:18px;background:radial-gradient(ellipse at top right,#203c48,transparent 70%),#171c24">
+ <div class="row spread wrap"><div><h2>Sur le bureau</h2><p class="sub">${desktop.active?'Panneau visible derrière les fenêtres':l.Enabled?'En attente de l’écran choisi':'Panneau désactivé'}</p></div>
+ <button class="primary" onclick="deskSet({Enabled:${!l.Enabled}})">${l.Enabled?'Désactiver le panneau':'Afficher sur le bureau'}</button></div>
+ <div class="row wrap"><select style="max-width:420px" aria-label="Écran du panneau" id="pickDesk" onchange="deskSet({Target:this.value})"></select>
+ <button class="pill" onclick="deskSet({X:100,Y:50,Scale:100,Shade:72})">Position et style par défaut</button></div>
+ <div class="row wrap" style="gap:22px;margin:16px 0">${slider('X','Gauche → droite',0,100)}${slider('Y','Haut → bas',0,100)}${slider('Scale','Taille',65,150)}${slider('Shade','Opacité du verre',25,95)}</div>
+ <label class="row" style="margin-bottom:14px"><input type="checkbox" style="width:auto;accent-color:#c5f58b" ${l.Hover!==false?'checked':''} onchange="deskSet({Hover:this.checked})"> Afficher l’heure et les bpm au survol de la courbe du bureau</label>
+ <div class="row spread wrap"><label><input type="checkbox" style="width:auto;accent-color:#c5f58b" ${desktop.login?'checked':''} onchange="send(this.checked?'loginOn':'loginOff')"> Lancer Helio réduit à l’ouverture de session Windows</label>
+ <button class="pill" onclick="send('deskMin')">Réduire Helio</button></div>
+ <p class="note">Le panneau laisse passer les clics. Réduis Helio pour le voir sur ton fond d’écran. Le mode automatique le masque en l’absence d’écran secondaire. L’œil masque aussi le panneau. Fermer Helio arrête la réception et le panneau.</p></article>`
+}
+function deskOptions(){
+ const sel=$('pickDesk');if(!sel)return
+ sel.add(new Option('Automatique · écran secondaire',''))
+ for(const screen of desktop.screens)sel.add(new Option(screen.name,screen.id))
+ const t=desktop.layout.Target
+ if(t&&!desktop.screens.some(s=>s.id===t))sel.add(new Option('Écran déconnecté',t))
+ sel.value=t
+}
+function settings(){
+ return '<div id="pulseBox"></div>'+desktopSettings()+`<div class="grid half"><article class="panel">${title('wave',M,'Téléphone · Réseau privé')}<p id="msg" class="sub"></p><select id="addr" aria-label="Interface réseau" onchange="send('ip:'+this.selectedIndex)"></select><div class="row wrap"><button class="primary" id="pair" onclick="send('pair')">Associer par QR</button><button class="pill" id="toggle" onclick="send('toggle')">${net.active?'Arrêter':'Ouvrir la réception'}</button></div>
+ <div class="split">${item('Téléphone associé',net.paired?'Oui':'Non')+item('Mode bureau',net.desk?'Disponible':'En attente')}</div><p class="note">Le bouton Actualiser demande un transfert au téléphone. Active le mode bureau et laisse Helio visible sur ton téléphone. L’envoi périodique reste réglé depuis Android.</p><button id="forget" class="red" onclick="send('forget')">Dissocier le téléphone</button></article>
+ <article class="panel">${title('moon',B,'Confidentialité')}<p class="sub">Mesures locales protégées par ton compte Windows. Le transfert depuis le téléphone utilise TLS sur le réseau local. Helio ne se connecte ni à ton compte Zepp ni à une IA.</p><div class="split">${item('Entrées locales',fmt(rows.length))+item('Dernière réception',sync?short(sync)+' à '+clock(sync):'—')}</div><p class="note">Les scores HybridCharge, PAI, stress et sommeil ne sont pas lus automatiquement. Les anciennes saisies sont conservées dans le fichier local. Le tableau de bord utilise uniquement les mesures reçues.</p><p class="note">Pour supprimer les données de ce PC, arrête les transferts au préalable. Cette opération inclut les anciennes saisies et ne touche pas à Zepp.</p><button class="red" onclick="send('clear')">Effacer l’historique local</button></article></div>`
+}
+let spanH=30,linkH=0
+const medianH=a=>{let b=[...a].sort((x,y)=>x-y),n=b.length;return n?(b[(n-1)>>1]+b[n>>1])/2:null}
+function habitRow(d){
+ const s=daily(d),prev=daily(shift(d,-1)),a={d,p:prev.steps,h:null,f:null,r:s.avg('RHR')}
+ const noon=new Date(d);noon.setHours(12,0,0,0)
+ if(!s.night||s.session<7200000||s.night[0]<+shift(noon,-1)||s.night[0]>=+noon||s.night[1]>Date.now())return a
+ const [start,end]=s.night
+ let covered=0,last=start
+ for(let [k,t,v] of s.phases){
+  if(t<last||v<=t)return a
+  if(k!=='UNKNOWN')covered+=v-t
+  last=v
+ }
+ if(covered>=.95*s.session&&s.sleep)a.h=s.sleep
+ const bins=new Map()
+ for(let [k,t,v] of s.tracks)if(k==='HR'){
+   const j=Math.floor((t-start)/1800000)
+   if(!bins.has(j))bins.set(j,[])
+   bins.get(j).push(v)
+ }
+ if(bins.size>=Math.max(4,Math.ceil(Math.ceil((end-start)/1800000)*.7)))a.f=medianH([...bins.values()].map(medianH))
+ return a
+}
+const linksH=[['p','h','Pas et sommeil',B],['p','f','Pas et pouls nocturne',R],['h','f','Sommeil et pouls nocturne',M],['h','r','Sommeil et FC au repos',G]]
+const labelsH={p:'Pas de la veille',h:'Temps de sommeil',f:'Pouls nocturne',r:'FC au repos du jour du réveil'}
+const showH=(k,v)=>v==null?'—':k==='h'?hours(v):fmt(v,k==='p'?0:1)+(k==='p'?' pas':' bpm')
+function splitH(all,[x,y,title,c]){
+ const pair=all.filter(o=>o[x]!=null&&o[y]!=null),cut=medianH(pair.map(o=>o[x]))
+ const groups=[pair.filter(o=>o[x]<=cut),pair.filter(o=>o[x]>cut)]
+ const mids=groups.map(g=>medianH(g.map(o=>o[y])))
+ const ok=pair.length>=10&&groups.every(g=>g.length>=4)
+ const roundH=v=>y==='h'?Math.round(v/60000)*60000:Math.round(v*10)/10
+ const diff=ok?roundH(mids[1])-roundH(mids[0]):null
+ let delta='En attente'
+ if(ok){
+  let v=Math.round(Math.abs(diff)*(y==='h'?1/60000:10))
+  delta=v?(diff>0?'+':'−')+(y==='h'?v+' min':fmt(v/10,1)+' bpm'):'Écart nul'
+ }
+ return {x,y,c,title,pair,cut,groups,mids,ok,delta}
+}
+function graphH({pair,x,y,c,cut}){
+ const scale=k=>{let arr=pair.map(o=>o[k]),lo=Math.min(...arr),hi=Math.max(...arr);return v=>hi===lo?50:5+90*(v-lo)/(hi-lo)}
+ const X=scale(x),Y=scale(y)
+ const extent=k=>[Math.min(...pair.map(o=>o[k])),Math.max(...pair.map(o=>o[k]))].map(v=>showH(k,v))
+ const [l,r]=extent(x),[b,t]=extent(y)
+ return `<div class="sub">${labelsH[y]}</div><div class="hplot"><span style="top:0">${t}</span><span style="bottom:0">${b}</span>
+ <i style="position:absolute;left:${X(cut)}%;height:100%;border-left:1px dashed #ffffff66"></i>
+ ${pair.map(o=>`<button style="left:${X(o[x])}%;bottom:${Y(o[y])}%;background:${o[x]<=cut?'#a5b3c8':c}" title="${short(o.d)} · ${showH(x,o[x])} · ${showH(y,o[y])}" onfocus="hintH(this)" onmouseenter="hintH(this)" onclick="seeH('${idate(o.d)}')"></button>`).join('')}</div>
+ <div class="row spread sub" style="margin-left:79px">${l}<b>${labelsH[x]}</b>${r}</div>
+ <p id="hintH" aria-live="polite">Survole un point pour lire les valeurs ou clique pour ouvrir la nuit.</p>`
+}
+function hintH(el){$('hintH').textContent=el.title}
+function seeH(day){date=new Date(day+'T12:00:00');go('Sommeil')}
+function habits(s){
+ const all=Array.from({length:spanH},(_,i)=>habitRow(shift(s.d,i-spanH+1)))
+ const options=linksH.map(l=>splitH(all,l)),sel=options[linkH]
+ const {pair,x,y,c,cut,groups,mids,ok,delta,title}=sel
+ const textH=delta==='Écart nul'?'Les deux groupes ont la même médiane à la précision affichée.':(x==='p'?'Après les journées avec le plus de pas, ':'Pour les nuits les plus longues, ')+(y==='h'?'la durée médiane de sommeil':y==='f'?'la médiane du pouls nocturne':'la médiane de la FC au repos')+' est '+(delta.startsWith('+')?'supérieure':'inférieure')+' de '+delta.slice(1)+' sur cette période.'
+ const threshold=x==='p'?Math.floor(cut):Math.floor(cut/60000)*60000
+ let detail=ok?`<div class="hdetail"><div><div class="cap" style="color:${c}">Écart des médianes</div><div class="big" style="color:${c}">${delta}</div>
+ <p>${textH}</p>
+ ${groups.map((g,i)=>`<div style="margin-top:20px"><div class="row spread"><span>${i?'Plus de ':'Jusqu’à '}${showH(x,threshold)}</span><b>${showH(y,mids[i])}</b></div><div class="segments"><i style="display:block;background:${i?c:'#a5b3c8'};width:${100*mids[i]/Math.max(...mids,1)}%"></i></div><div class="sub">${g.length} nuits</div></div>`).join('')}</div><div>${graphH(sel)}</div></div>`:
+ `<h2>${pair.length<10?pair.length+' / 10 nuits avec les deux mesures':'Trop peu de variation pour comparer'}</h2><p>Il faut au moins 10 nuits et 4 nuits de chaque côté de la séparation. Essaie une période plus longue ou laisse les synchronisations compléter l’historique.</p><div class="sub">${labelsH[x]} · ${all.filter(o=>o[x]!=null).length} jours &nbsp; / &nbsp; ${labelsH[y]} · ${all.filter(o=>o[y]!=null).length} jours</div>`
+ const available=all.filter(o=>[o.p,o.h,o.f,o.r].some(v=>v!=null)).reverse()
+ return `<div class="section wrap"><div><h2>De la veille au réveil</h2><div class="sub">${short(all[0].d)} – ${short(s.d)} · Dates de réveil</div></div><div class="seg">${[14,30,90].map(n=>`<button class="${spanH===n?'on':''}" onclick="spanH=${n};render()">${n} jours</button>`).join('')}</div></div>
+ <div class="grid hcards">${options.map((v,i)=>`<button class="panel" aria-pressed="${i===linkH}" style="--hc:${v.c}" onclick="linkH=${i};render()">${dot(v.c)} &nbsp;${v.title}<div class="stat" style="margin-top:14px;color:${v.c}">${v.delta}</div><div class="sub">${v.pair.length} nuits comparables</div></button>`).join('')}</div>
+ <div class="panel" style="background:radial-gradient(ellipse at 90% -30%,${c}20,transparent 75%),#171b22">${detail}
+ <p style="border-top:1px solid var(--edge);padding-top:15px">Chaque écart compare le groupe au-dessus de ta médiane au groupe inférieur ou égal. Ces écarts peuvent être dus au hasard et ne prouvent pas de lien de cause à effet. Des journées partielles peuvent fausser les totaux de pas.</p>
+ <details><summary style="cursor:pointer">Comment sont sélectionnées les mesures ?</summary><p>Les pas correspondent au jour civil précédant le réveil. La session la plus longue doit durer au moins 2 h et commencer entre midi la veille et midi le jour du réveil. Le sommeil exclut les éveils et exige au moins 95 % de phases connues sans chevauchement. Le pouls nocturne inclut les éveils et utilise la médiane des médianes par tranche de 30 min, avec au moins 4 tranches et 70 % de couverture. La FC au repos vient des relevés de repos du jour du réveil (moyenne). Les données absentes restent vides. Chaque comparaison utilise ses propres paires. Seuils descriptifs, sans validation clinique.</p></details></div>
+ <div class="section"><h2>Journal des nuits</h2><span class="sub">Clique pour revoir le sommeil</span></div>
+ <div class="panel" style="max-height:350px;overflow:auto"><div class="hline sub"><span>Réveil</span><span>Pas la veille</span><span>Sommeil</span><span>Pouls de nuit</span><span>FC au repos</span></div>
+ ${available.map(o=>`<button class="hline" onclick="seeH('${idate(o.d)}')"><b>${short(o.d)}</b>${['p','h','f','r'].map((k,i)=>`<span style="color:${[G,B,R,M][i]}">${showH(k,o[k])}</span>`).join('')}</button>`).join('')||'<p>Aucune mesure sur cette période.</p>'}</div>`
+}
+
+function render(){
+ charts={};uid=0;$('tip').hidden=true
+ if(compact){$('app').innerHTML=miniView();return}
+ let w=Array.from({length:7},(_,i)=>stats(shift(date,i-6))),s=w[6]
+ $('nav').innerHTML=['Aperçu','Sommeil','Activité','Constantes','Tendances','Habitudes','Bilan IA'].map(t=>`<button class="${t===tab?'on':''}" onclick="go('${t}')">${t==='Bilan IA'?icon('ai',15):''}${t}</button>`).join('')
+ let nav=tab==='Réglages'?'':`<div class="row wrap"><button onclick="setDay(new Date())">Aujourd’hui</button><div class="date"><button aria-label="Jour précédent" onclick="setDay(shift(date,-1))">${icon('back')}</button><label>${date.toLocaleDateString('fr-FR')}<input aria-label="Choisir la date" type="date" value="${idate(date)}" max="${idate(new Date())}" onchange="setDay(new Date(this.value+'T12:00:00'))"></label><button aria-label="Jour suivant" ${idate(date)>=idate(new Date())?'disabled':''} onclick="setDay(shift(date,1))">${icon('arrow')}</button></div></div>`
+ let content=({'Aperçu':overview,'Sommeil':sleep,'Activité':activity,'Constantes':constants,'Tendances':trends,'Habitudes':habits,'Bilan IA':ai,'Réglages':settings})[tab](s,w)
+ $('app').innerHTML=`<div class="row spread wrap"><div><h1>${tab==='Aperçu'?'Vue d’ensemble':tab==='Bilan IA'?'Bilan personnalisé':tab}</h1><div class="sub">${tab==='Réglages'?'Connexion et données':dayName(date)}</div></div>${nav}</div>${content}`
+ bleDraw()
+ if(tab==='Bilan IA'){$('q').value=question;draft()}
+ if(tab==='Réglages'){
+   deskOptions()
+   $('app').insertAdjacentHTML('beforeend','<div class="panel"><h2>Sauvegarde locale</h2><p class="sub">Copie chiffrée des mesures, utilisable avec ce compte sur ce PC. La restauration ajoute uniquement les entrées manquantes. Elle conserve les mesures actuelles et la liaison au téléphone.</p><div class="row wrap split"><button class="primary" onclick="send(\'backup\')">Créer une sauvegarde</button><button class="pill" onclick="send(\'restore\')">Restaurer une copie</button></div></div>')
+   $('msg').textContent=net.msg||'Réception fermée'
+   ;(net.addresses||[]).forEach(x=>$('addr').add(new Option(x)))
+   $('addr').selectedIndex=net.idx??-1;$('addr').disabled=net.active;$('forget').disabled=!net.paired;$('pair').disabled=!net.canPair;$('toggle').disabled=!net.canStart
+ }
+ $('count').textContent=preview?'Démonstration · données fictives':(sync?'Dernière réception : '+short(sync)+' à '+new Date(sync).toLocaleTimeString('fr-FR'):'Aucune réception')+'   ·   '+fmt(rows.length)+' entrées locales'
+}
+setInterval(()=>{if(compact){render();return}const stamp=document.querySelector('.fresh');if(stamp)stamp.outerHTML=freshness(stats(date));if(tab!=='Bilan IA'&&tab!=='Réglages'&&idate(date)===lastDay&&lastDay!==idate(new Date())){date=new Date();render()}lastDay=idate(new Date())},60000)
+let lastDay=idate(new Date())
+netUI();render()
+if(host){host.addEventListener('message',e=>receive(e.data));send('ready')}
+</script></body></html>
+
