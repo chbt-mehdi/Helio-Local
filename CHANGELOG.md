@@ -1,3 +1,9 @@
+# Helio Local 1.0.1
+
+- Helio Glass corrige les autorisations Santé Connect sur Android 13. Les autorisations et la synchronisation ont été validées sur un téléphone Android 13.
+- L’APK de compatibilité utilise un identifiant distinct pour une installation à côté de Glass 1.0.
+- Windows reste en version 1.0.
+
 # Helio Local 1.0.0
 
 Première édition publique du tableau Windows et de son compagnon Android.

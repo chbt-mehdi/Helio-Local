@@ -18,13 +18,18 @@
 
 ## Installation
 
-Ouvrez **Releases** sur la page du dépôt et choisissez la version **v1.0.0**. Les archives automatiques « Source code » sont destinées à la compilation.
+Ouvrez la [publication v1.0.1](https://github.com/chbt-mehdi/Helio-Local/releases/tag/v1.0.1). Windows reste en version 1.0. Les archives automatiques « Source code » contiennent l’ensemble du dépôt.
 
 | Fichier de la publication | Utilisation |
 | --- | --- |
 | `Helio-Local-1.0-win-x64.zip` | Extraire tout le dossier, garder `WebView2Loader.dll` à côté de `Helio.exe` et lancer ce dernier. |
-| `Helio-Glass-1.0.apk` | Installer sur Android. Vérifier que Zepp écrit déjà des mesures dans Santé Connect. |
-| `SHA256SUMS.txt` | Comparer les deux empreintes avec les fichiers téléchargés. |
+| `Helio-Glass-1.0.1.apk` | Installer sur Android 13 ou plus récent. Vérifier que Zepp écrit déjà des mesures dans Santé Connect. |
+| `Helio-Glass-1.0.1-sources.zip` | Sources Android de Helio Glass 1.0.1. |
+| `SHA256SUMS.txt` | Comparer les trois empreintes avec les fichiers téléchargés. |
+
+Helio Glass 1.0.1 corrige les autorisations Santé Connect sur Android 13. Les autorisations et la synchronisation ont été validées sur un téléphone Android 13. L’APK utilise l’identifiant distinct `lan.helio.glass.compat` et une nouvelle signature. Il s’installe à côté de la version 1.0. Autorisez la lecture, associez le PC par QR et désactivez les tâches automatiques des autres versions avant de changer l’association du PC. Le pied de page peut encore afficher 1.0.
+
+L’APK fourni conserve le code DEX de Glass 1.0 avec la déclaration Santé Connect restaurée dans le manifeste. Les sources fournies permettent une compilation Gradle indépendante, sans garantie d’identité octet pour octet avec cet APK.
 
 L’exécutable Windows est sans signature d’éditeur. Gardez vos protections actives et vérifiez la provenance des fichiers. Les sources et les [instructions de compilation](BUILD.md) sont disponibles pour les deux applications.
 

@@ -1,0 +1,10 @@
+Helio Glass 1.0.1 · test de compatibilité Android 13
+L’APK conserve le code DEX de Glass 1.0. La déclaration du service HealthDataSdkService
+du module AndroidX Health Connect 1.1.0 a été restaurée dans le manifeste final.
+Le pied de page indique encore la famille 1.0. Le lanceur indique Helio Glass 1.0.1.
+Identifiant séparé lan.helio.glass.compat et nouvelle signature pour un test côte à côte.
+Autoriser d’abord la lecture, puis associer par QR. Désactiver les tâches automatiques
+des autres applications Helio avant de changer l’association du PC.
+Vérification sur appareil Android 13 requise avant toute publication.
+Compilation personnelle avec SDK 35, JDK 17, Gradle 8.11.1 et gradle :app:assembleDebug.
+Aucune clé privée incluse. Utiliser sa propre signature durable pour une distribution.
